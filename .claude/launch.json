@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"horizon","runtimeExecutable":"/bin/bash","runtimeArgs":["-c",". .venv/bin/activate && DEV_LOGIN=1 npm run dev"],"port":7860}]}

@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Horizon: Dragon Duel</title></head><body>
+<canvas id="c" tabindex="0"></canvas>
+<div id="burn"></div>
+<div id="player" hidden><div class="frame"><img alt="" referrerpolicy="no-referrer"><em></em></div><strong></strong></div>
+<div id="versus" hidden><b class="red"></b><i>vs</i><b class="blue"></b></div>
+<div id="hud" hidden>
+  <div class="bar me"><b id="myname"></b><div class="t"><i id="hp"></i></div><div class="t br"><i id="br"></i></div></div>
+  <div class="bar foe"><b id="foename"></b><div class="t"><i id="fhp"></i></div></div>
+  <div id="stat"></div><div id="mark"><s></s><span></span></div><div id="msg"></div>
+</div>
+<main id="menu"><h1>Horizon</h1><p id="sub">Two dragons. One sky.</p>
+  <div id="login" hidden><a class="btn" href="/login" id="signin">Sign in with Hugging Face</a></div>
+  <div id="lobbies" hidden></div>
+  <div id="after" hidden><button id="again" class="p">Rematch</button><button id="back">Leave</button></div>
+  <dl><dt>W S</dt><dd>faster, slower</dd><dt>A D</dt><dd>turn</dd><dt>&uarr; &darr;</dt><dd>climb, dive</dd><dt>Mouse</dt><dd>look, aim fire</dd><dt>X</dt><dd>breathe fire</dd></dl>
+</main><script type="module" src="/src/main.js"></script></body></html>

@@ -1,0 +1,11 @@
+#menu:has(#lobbies:not([hidden])){width:min(440px,86vw)}
+.btn{display:block;padding:13px 16px;border-radius:3px;background:#f6eadb;color:#241a18;text-decoration:none;font-weight:600}.btn:hover{background:#fff}
+.lobby{display:grid;grid-template-columns:48px 1fr 26px 1fr;align-items:center;gap:8px;margin-bottom:8px}.lobby>span{opacity:.8;font-size:20px}.lobby>i{text-align:center;opacity:.7;font-style:normal}
+.lobby button{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lobby button.red{border-color:#ff6a4d;background:#8a24144d}.lobby button.blue{border-color:#5aa7ff;background:#153f7a4d;text-align:right}
+.lobby button.red:enabled:hover{background:#b93a22b0}.lobby button.blue:enabled:hover{background:#2767b4b0}.lobby button:disabled{cursor:default;opacity:.75}.lobby button.mine{opacity:1;box-shadow:0 0 0 2px currentColor}
+#versus{position:fixed;top:22px;left:50%;transform:translateX(-50%);display:flex;gap:16px;align-items:baseline;font-size:28px;text-shadow:0 1px 8px #000c;pointer-events:none;white-space:nowrap}
+#versus b{font-weight:600;max-width:27vw;overflow:hidden;text-overflow:ellipsis}#versus i{font-style:normal;font-size:20px;opacity:.85}.red{color:#ff8468}.blue{color:#7dbbff}.lobby .red,.lobby .blue{color:#f6eadb}
+#player{position:fixed;top:20px;right:32px;width:128px;display:flex;flex-direction:column;align-items:center;pointer-events:none;font-family:"Barlow Condensed",sans-serif}
+#player .frame{position:relative;width:112px;height:112px;border-radius:14px;overflow:hidden;background:#160d1d;border:5px solid #ff8fd0;outline:4px solid #140a16;box-shadow:inset 0 0 0 3px #140a16,5px 6px 0 4px #140a16b8}
+#player img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.25) contrast(1.08)}#player em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:56px;color:#ff8fd0;z-index:0}#player img{position:relative;z-index:1}
+#player strong{margin-top:12px;max-width:190px;font-weight:600;font-size:25px;line-height:1.05;letter-spacing:.06em;text-transform:uppercase;color:#ff2438;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-text-stroke:4px #140a16;paint-order:stroke fill}
