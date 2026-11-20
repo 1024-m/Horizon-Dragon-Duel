@@ -86,9 +86,9 @@ export class Fire {
       p.vis = 1; const t = p.t; let x, y, z, S, g = p.vv || (p.vv = [0, 0, 0]);
       if (p.free) { const d = (1 - Math.exp(-1.2 * t)) / 1.2; x = p.o.x + p.v.x * d + p.w.x * t * 4; y = p.o.y + p.v.y * d + t * 3; z = p.o.z + p.v.z * d + p.w.z * t * 4; S = p.k === 2 ? 0.3 : p.z * (0.5 + t); g[0] = p.v.x; g[1] = p.v.y; g[2] = p.v.z; }
       else {
-        const tt = Math.min(t, 1.5), D = F.jetD(t) * p.jet, ra = F.puffR(tt), sr = ra * (p.k === 2 ? 0.95 : 0.46) * (1 - Math.exp(-tt * 5)), tw = Math.min(1, t) * ra * 0.22, iv = (1 - Math.exp(-0.16 * t)) / 0.16;
+        const tt = Math.min(t, 1.5), D = F.jetD(t) * p.jet, ra = F.puffR(tt), sr = ra * (p.k === 2 ? 0.95 : 0.5) * (1 - Math.exp(-tt * 5)), tw = Math.min(1, t) * ra * 0.22, iv = (1 - Math.exp(-0.16 * t)) / 0.16;
         x = p.o.x + p.v.x * iv + p.d.x * D + p.sp.x * sr + Math.sin(t * 9 + p.rot * 3) * p.w.x * tw; y = p.o.y + p.v.y * iv + p.d.y * D + p.sp.y * sr + Math.sin(t * 8 + p.rot * 5) * p.w.y * tw + t * t * (p.k === 1 ? 2.2 : 1.2); z = p.o.z + p.v.z * iv + p.d.z * D + p.sp.z * sr + Math.sin(t * 10 + p.rot * 2) * p.w.z * tw;
-        S = p.k === 2 ? p.s : (4.4 + (ra - 1.2) * 2.3 + (p.k ? t * 2.5 : 0)) * p.s; const sp = F.JET * Math.exp(-F.DRAG * t);
+        S = p.k === 2 ? p.s : (4.4 + (ra - 2.2) * 2.1 + (p.k ? t * 2.5 : 0)) * p.s; const sp = F.JET * Math.exp(-F.DRAG * t);
         g[0] = p.v.x * 0.25 + p.d.x * sp; g[1] = p.v.y * 0.25 + p.d.y * sp; g[2] = p.v.z * 0.25 + p.d.z * sp;
       }
       p.x = x; p.y = y; p.z2 = z; p.S = S; p.l = life; p.dep = (x - cp.x) * cd.x + (y - cp.y) * cd.y + (z - cp.z) * cd.z;

@@ -23,7 +23,7 @@ export class Match {
     q.at = now;
     const s = q.s;
     [s.x, s.y, s.z, s.yaw, s.pitch, s.roll, s.speed, s.yr, s.pr] = a;
-    s.speed = F.clamp(s.speed, 42, 168); s.pitch = F.clamp(s.pitch, -1.1, 1.1);
+    s.speed = F.clamp(s.speed, 36, 168); s.pitch = F.clamp(s.pitch, -1.25, 1.25);
     if (m.c && now - q.crash > 1400) { q.crash = now; this.hurt(side, 14, 'crash'); }
   }
   hurt(side, dmg, why) { const q = this.p[side]; q.hp = Math.max(0, q.hp - dmg); this.both({ t: 'hit', side, why, hp: q.hp }); }
