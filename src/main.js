@@ -8,6 +8,7 @@ import { Fire } from './fire.js';
 import { Dragon } from './dragon.js';
 import * as A from './audio.js';
 import { Lobby } from './lobby.js';
+import QRCode from 'qrcode';
 const $ = i => document.getElementById(i), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), canvas = $('c');
 const r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, 1, 1.5, 45000); cam.position.set(0, 530, 60);
@@ -16,6 +17,12 @@ const env = new THREE.PMREMGenerator(r).fromScene(sky, 0, .1, 100).texture;
 const sun = new THREE.DirectionalLight('#ffb073', 4.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0012; sun.shadow.normalBias = .12; Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 10, far: 200 }); scene.add(sun, sun.target);
 const dome = new THREE.Mesh(new THREE.SphereGeometry(30000, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: U, vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: SKY + 'varying vec3 d;void main(){gl_FragColor=vec4(skyBase(normalize(d)),1.);}' })); dome.renderOrder = -9; dome.frustumCulled = false; scene.add(dome, new THREE.HemisphereLight('#9db2d6', '#8a5c3e', 1.1));
 const sea = buildWorld(scene), post = new Post(r), fire = new Fire(r), D = [new Dragon(0, env), new Dragon(1, env)]; D.forEach(d => scene.add(d.group));
+{ // share code on the home menu only; the menu is hidden during a match
+  const url = /^(localhost|127\.)/.test(location.hostname) ? 'https://1024m-horizon-dragon-duel.hf.space' : location.origin, q = document.createElement('a');
+  q.id = 'qr'; q.href = url; q.target = '_blank'; q.rel = 'noopener'; q.title = 'Scan to open the game on another device';
+  QRCode.toString(url, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#1b1418', light: '#f6eadb' } }).then(svg => { q.innerHTML = svg + '<span>Scan to play</span>'; });
+  $('sub').after(q);
+}
 for (const id of ['lob', 'time', 'aim']) { const e = document.createElement('div'); e.id = id; $('hud').append(e); }
 { const t = document.createElement('div'); t.className = 't br ghost'; document.querySelector('.bar.foe').append(t); }
 let q = 1; function size() { const w = innerWidth, h = innerHeight, p = Math.min(devicePixelRatio, 1.25) * q; r.setPixelRatio(p); r.setSize(w, h, false); post.size(Math.round(w * p) & ~1, Math.round(h * p) & ~1); cam.aspect = w / h; cam.updateProjectionMatrix(); } addEventListener('resize', size); size();
@@ -80,7 +87,7 @@ function tick(now, dt) {
   if (camP.y < 3) camP.y = 3; G.shake *= Math.exp(-dt * 4); const sh = G.shake + D[mi].open * .12; cam.position.copy(camP).add(V((Math.random() - .5) * sh, (Math.random() - .5) * sh, 0)); cam.up.set(0, 1, 0); if (!menuM) cam.up.applyAxisAngle(f, me.roll * .16 * -1 * -1 * -1); cam.lookAt(camL); const fov = menuM ? 45 : 60 + (me.speed - 88) * .11; cam.fov += (fov - cam.fov) * .08; cam.updateProjectionMatrix();
   if (dbg.cam) dbg.cam(cam, D, me, foe); cam.updateMatrixWorld();
   sun.target.position.set(me.x, me.y, me.z); sun.position.set(me.x, me.y, me.z).addScaledVector(SUN, 100); dome.position.copy(cam.position); sea.position.set(cam.position.x, 0, cam.position.z); fire.step(dt, cam); { const fp = V(foe.x, foe.y, foe.z).applyMatrix4(cam.matrixWorldInverse); G.pan = THREE.MathUtils.clamp(fp.x / (Math.abs(fp.z) + 20), -1, 1) * .8; } A.frame(me.speed, [lv[mi], lv[1 - mi]], G.pan);
-  document.body.classList.toggle('playing', live); if (!$('hud').hidden) hud(me, foe, dt);
+  document.body.classList.toggle('playing', live); const qr = $('qr'); if (qr) qr.hidden = G.mode !== 'menu'; if (!$('hud').hidden) hud(me, foe, dt);
 }
 function onTarget(me, foe, d) {
   if (d > F.RANGE) return false; const m = F.mouth(me), l = F.lookDir(me, G.look), v = [foe.x - m[0], foe.y - m[1], foe.z - m[2]], n = Math.hypot(...v);
